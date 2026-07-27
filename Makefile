@@ -1,4 +1,4 @@
-obj-m += hid_rapoo.o
+obj-m += hid_rapoo_vt3.o
 
 KDIR := /lib/modules/$(shell uname -r)/build
 

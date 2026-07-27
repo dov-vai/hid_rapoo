@@ -2,8 +2,9 @@
 
 set -e
 
-MODULE_NAME="hid-rapoo"
+MODULE_NAME="hid-rapoo-vt3"
 MODULE_VERSION="1.0.0"
+KMOD_NAME="hid_rapoo_vt3"
 
 if [ "$EUID" -ne 0 ]; then
     echo "Please run as root (use sudo)"
@@ -12,9 +13,10 @@ fi
 
 echo "Uninstalling ${MODULE_NAME} ${MODULE_VERSION} from DKMS..."
 
-if lsmod | grep -q hid_rapoo; then
+# Anchored so this never matches the in-tree hid_rapoo module.
+if lsmod | grep -q "^${KMOD_NAME} "; then
     echo "Unloading module..."
-    rmmod hid_rapoo || true
+    rmmod "${KMOD_NAME}" || true
 fi
 
 echo "Removing from DKMS..."

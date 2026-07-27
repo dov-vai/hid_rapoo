@@ -163,7 +163,7 @@ static const struct hid_device_id rapoo_devices[] = {
 MODULE_DEVICE_TABLE(hid, rapoo_devices);
 
 static struct hid_driver rapoo_driver = {
-    .name        = "rapoo",
+    .name        = "rapoo-vt3",
     .id_table    = rapoo_devices,
     .probe       = rapoo_probe,
     .remove      = rapoo_remove,
@@ -174,4 +174,4 @@ module_hid_driver(rapoo_driver);
 
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("dov-vai");
-MODULE_DESCRIPTION("HID driver for Rapoo devices");
+MODULE_DESCRIPTION("HID battery driver for Rapoo VT3 MAX Gen-2");

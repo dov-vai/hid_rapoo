@@ -1,8 +1,8 @@
-# hid_rapoo
+# hid_rapoo_vt3
 
-Battery reporting for Rapoo VT3 MAX Gen-2. 
+Battery reporting for Rapoo VT3 MAX Gen-2.
 
-Tested on Fedora Linux 43.
+Tested on Fedora Linux 44.
 
 ## Prerequisites
 
@@ -33,8 +33,8 @@ sudo ./install-dkms.sh
 
 To verify installation:
 ```bash
-lsmod | grep hid_rapoo
-modinfo hid_rapoo
+lsmod | grep hid_rapoo_vt3
+modinfo hid_rapoo_vt3
 ```
 
 ## Uninstalling (DKMS)
@@ -49,12 +49,12 @@ If you want to build and test without DKMS:
 
 ```bash
 make
-sudo insmod hid_rapoo.ko
+sudo insmod hid_rapoo_vt3.ko
 ```
 
 To remove:
 ```bash
-sudo rmmod hid_rapoo
+sudo rmmod hid_rapoo_vt3
 ```
 
 # Testing
@@ -63,7 +63,7 @@ Might work with other Rapoo devices (you try). Should be safe since it's only re
 
 Modify:
 ```c
-// hid_rapoo.c
+// hid_rapoo_vt3.c
 // ...
 
 #define USB_VENDOR_ID_RAPOO  0x24ae
